@@ -21,7 +21,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
         </h2>
       </div>
 
-      <div className="grid grid-cols-4 ipad-land:grid-cols-2 mob-land:grid-cols-1 gap-5 mob-land:gap-3">
+      <div className="grid grid-cols-4 ipad-land:grid-cols-2 mob-land:grid-cols-2 gap-5 mob-land:gap-3">
         {products.map((item, index) => (
           <motion.div
             key={item.id}
@@ -38,18 +38,18 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
             <Link
               href={`/product/${item.id}`}
               aria-label={`View ${item.name}`}
-              className="group relative rounded-2xl bg-bg-card p-6 min-h-[270px] sm:min-h-[300px] flex items-center justify-center overflow-hidden"
+              className="group relative rounded-2xl bg-bg-card p-6 mob-land:p-3.5 min-h-[270px] sm:min-h-[300px] mob-land:min-h-[210px] flex flex-col items-center justify-between gap-3 overflow-hidden"
             >
-              <div className="relative w-32 sm:w-36 h-[190px] sm:h-[210px] transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-32 sm:w-36 mob-land:w-24 h-[190px] sm:h-[210px] mob-land:h-[135px] my-auto transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src={item.image}
                   alt={item.name}
                   fill
-                  sizes="(max-width: 767px) 160px, 180px"
+                  sizes="(max-width: 767px) 120px, 180px"
                   className="object-contain"
                 />
               </div>
-              <span className="absolute bottom-4 inset-x-4 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-primary/75 group-hover:text-primary transition-colors">
+              <span className="relative z-10 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-primary/75 group-hover:text-primary transition-colors">
                 {item.name} · {item.price}
               </span>
             </Link>

@@ -53,7 +53,7 @@ function Product3DCard({ product, index }: { product: Product; index: number }) 
       <Link
         href={`/product/${product.id}`}
         aria-label={`View ${product.name}`}
-        className="group relative rounded-2xl bg-bg-card p-6 min-h-[290px] sm:min-h-[320px] flex items-center justify-center overflow-hidden [transform-style:preserve-3d]"
+        className="group relative rounded-2xl bg-bg-card p-6 mob-land:p-3.5 min-h-[290px] sm:min-h-[320px] mob-land:min-h-[220px] flex flex-col items-center justify-between gap-3 overflow-hidden [transform-style:preserve-3d]"
       >
         {/* Subtle 3D spotlight glow on hover */}
         <div
@@ -72,13 +72,13 @@ function Product3DCard({ product, index }: { product: Product; index: number }) 
             ease: "easeInOut",
             delay: index * 0.3,
           }}
-          className="relative w-32 sm:w-36 h-[200px] sm:h-[220px] transition-transform duration-300 group-hover:[transform:translateZ(38px)_scale(1.07)]"
+          className="relative w-32 sm:w-36 mob-land:w-24 h-[200px] sm:h-[220px] mob-land:h-[140px] my-auto transition-transform duration-300 group-hover:[transform:translateZ(38px)_scale(1.07)]"
         >
           <Image
             src={product.image}
             alt={product.name}
             fill
-            sizes="(max-width: 767px) 160px, 180px"
+            sizes="(max-width: 767px) 120px, 180px"
             className="object-contain"
           />
         </motion.div>
@@ -87,7 +87,7 @@ function Product3DCard({ product, index }: { product: Product; index: number }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
         />
-        <span className="absolute bottom-4 inset-x-4 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-primary/75 group-hover:text-primary group-hover:-translate-y-0.5 transition-all duration-300">
+        <span className="relative z-10 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-primary/75 group-hover:text-primary group-hover:-translate-y-0.5 transition-all duration-300">
           {product.name} · {product.price}
         </span>
       </Link>
@@ -118,7 +118,7 @@ export default function ProductsSection() {
 
       <div className="flex flex-col gap-4">
         <div
-          className="grid grid-cols-4 ipad-land:grid-cols-2 mob-land:grid-cols-1 gap-5 mob-land:gap-3"
+          className="grid grid-cols-4 ipad-land:grid-cols-2 mob-land:grid-cols-2 gap-5 mob-land:gap-3"
           aria-label="Product listing"
         >
           {products.map((product, index) => (
