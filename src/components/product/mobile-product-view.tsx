@@ -106,9 +106,9 @@ export default function MobileProductView({
         )}
       </div>
       <div className="w-full aspect-[4/4.8] max-h-[65vh] pointer-events-none" />
-      <div className="relative z-10 -mt-10 min-h-screen bg-bg-card rounded-t-[36px] p-5 pb-16 shadow-[0_-16px_40px_rgba(0,0,0,0.14)] flex flex-col gap-6">
+      <div className="relative z-10 -mt-10 min-h-screen bg-[#F3F6F4] rounded-t-3xl p-5 pb-16 flex flex-col gap-6">
         <div className="flex flex-col gap-2.5">
-          <h1 className="text-[22px] font-semibold text-heading leading-tight tracking-tight">
+          <h1 className="font-[family-name:var(--font-anton)] text-3xl uppercase tracking-wide text-primary leading-none">
             {product.name}
           </h1>
           <p className="text-[13px] text-text-muted leading-relaxed">
@@ -148,10 +148,10 @@ export default function MobileProductView({
             onClick={() => setIsFavorite(!isFavorite)}
             aria-label="Wishlist"
             className={cn(
-              "w-13 h-13 rounded-full flex items-center justify-center border transition-all duration-200 cursor-pointer shadow-sm shrink-0",
+              "w-13 h-13 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0",
               isFavorite
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-white-light bg-bg-card text-heading hover:border-white-light/80"
+                ? "bg-primary/15 text-primary"
+                : "bg-bg-card text-heading"
             )}
           >
             <FeatherIcon
@@ -166,7 +166,7 @@ export default function MobileProductView({
           <Button
             type="button"
             onClick={handleAddToCart}
-            className="flex-1 h-13 rounded-full mb-2.5 bg-primary hover:opacity-90 active:scale-[0.99] text-text-on-primary text-[14px] font-medium flex items-center justify-center gap-2.5 shadow-sm transition-all duration-150 cursor-pointer"
+            className="flex-1 h-13 rounded-2xl bg-primary hover:bg-primary/90 active:scale-[0.99] text-text-on-primary text-xs font-extrabold uppercase tracking-[0.14em] flex items-center justify-center gap-2.5 transition-all duration-150 cursor-pointer"
           >
             <span>{isAdded ? "Added to Cart ✓" : "Add to Cart"}</span>
             <FeatherIcon
@@ -179,7 +179,7 @@ export default function MobileProductView({
           </Button>
         </div>
         {product.related && product.related.length > 0 && (
-          <div className="pt-10 border-t border-white-light">
+          <div className="pt-6">
             <RelatedProducts products={product.related} />
           </div>
         )}

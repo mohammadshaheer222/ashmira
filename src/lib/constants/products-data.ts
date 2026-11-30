@@ -15,12 +15,11 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: "p1",
-    name: "Argan Gold Oil",
+    name: "Ayurvedic Hair Oil",
     tagline: "Pure & Cold-Pressed",
     description:
-      "Deeply nourishing Moroccan argan oil for radiant skin & silky hair.",
-    image:
-      "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&auto=format&fit=crop&q=80",
+      "Deeply nourishing Bhringraj & Amla Ayurvedic hair oil for stronger roots & natural shine.",
+    image: "/images/ashmira-hair-oil.png",
     badge: "Bestseller",
     rating: 4.9,
     reviewCount: 312,
@@ -29,12 +28,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "p2",
-    name: "Rosehip Elixir",
-    tagline: "Antioxidant Rich",
+    name: "Ayurvedic Lip Balm",
+    tagline: "Berry Tinted & Nourishing",
     description:
-      "Brightening rosehip seed oil that visibly reduces fine lines & dark spots.",
-    image:
-      "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&auto=format&fit=crop&q=80",
+      "Botanical hibiscus & shea Ayurvedic lip balm that deeply hydrates with a natural berry tint.",
+    image: "/images/ashmira-lip-balm.png",
     badge: "New",
     rating: 4.8,
     reviewCount: 187,
@@ -43,27 +41,25 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "p3",
-    name: "Black Seed Oil",
-    tagline: "Therapeutic Grade",
+    name: "Herbal Elixir",
+    tagline: "Handcrafted Botanicals",
     description:
-      "Premium Nigella Sativa oil renowned for its powerful anti-inflammatory benefits.",
-    image:
-      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&auto=format&fit=crop&q=80",
+      "Rich Ayurvedic cream balm crafted with Ashwagandha & Sesame for deep restorative care.",
+    image: "/images/ashmira-herbal-elixir.png",
     rating: 4.7,
     reviewCount: 248,
     price: "₹349",
   },
   {
     id: "p4",
-    name: "Jojoba Serum",
-    tagline: "Balancing & Lightweight",
+    name: "Ayurvedic Face Serum",
+    tagline: "Radiant & Balancing",
     description:
-      "Ultra-light jojoba oil that mimics your skin's natural sebum for perfect balance.",
-    image:
-      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&auto=format&fit=crop&q=80",
+      "Golden Kumkumadi & Saffron Ayurvedic face serum for luminous, deeply nourished skin.",
+    image: "/images/ashmira-face-serum.png",
     badge: "Editor's Pick",
     rating: 4.8,
     reviewCount: 156,
-    price: "₹290",
+    price: "₹499",
   },
 ];

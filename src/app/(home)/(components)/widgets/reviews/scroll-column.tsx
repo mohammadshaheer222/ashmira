@@ -29,11 +29,11 @@ export default function ScrollColumn({
 
   return (
     <div
-      className={`relative overflow-hidden flex-1 min-w-0 ${className}`}
+      className={`reviews-column relative overflow-hidden flex-1 min-w-0 ${className}`}
       style={FADE_MASK}
     >
       <div
-        className="flex flex-col gap-3"
+        className="reviews-track flex flex-col gap-3"
         style={{
           animation: `reviews-scroll-${direction} ${speed} linear infinite`,
         }}

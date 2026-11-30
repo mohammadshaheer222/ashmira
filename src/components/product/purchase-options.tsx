@@ -32,18 +32,18 @@ export default function PurchaseOptions({
 
   return (
     <div className={cn("flex items-center gap-3 w-full pt-1", className)}>
-      {/* ── Minimal Quantity Stepper ── */}
-      <div className="inline-flex items-center bg-white-muted rounded-xl px-2.5 py-1.5 gap-2.5 border border-white-light shrink-0">
+      {/* Minimal Quantity Stepper */}
+      <div className="inline-flex items-center bg-[#F3F6F4] rounded-2xl px-3 py-2 gap-3 shrink-0">
         <Button
           type="button"
           onClick={handleDecrement}
           disabled={quantity <= 1}
           aria-label="Decrease quantity"
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-heading hover:bg-black/5 disabled:opacity-30 cursor-pointer transition-colors text-base font-medium"
+          className="w-8 h-8 rounded-xl flex items-center justify-center text-primary hover:bg-bg-herbal disabled:opacity-30 cursor-pointer transition-colors text-base font-bold"
         >
           -
         </Button>
-        <span className="w-6 text-center text-sm font-semibold text-heading">
+        <span className="w-6 text-center text-sm font-bold text-primary">
           {quantity}
         </span>
         <Button
@@ -51,17 +51,17 @@ export default function PurchaseOptions({
           onClick={handleIncrement}
           disabled={quantity >= currentStock}
           aria-label="Increase quantity"
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-heading hover:bg-black/5 disabled:opacity-30 cursor-pointer transition-colors text-base font-medium"
+          className="w-8 h-8 rounded-xl flex items-center justify-center text-primary hover:bg-bg-herbal disabled:opacity-30 cursor-pointer transition-colors text-base font-bold"
         >
           +
         </Button>
       </div>
 
-      {/* ── Add to Cart Button ── */}
+      {/* Add to Cart Button */}
       <Button
         type="button"
         onClick={handleAddToCart}
-        className="flex-1 bg-primary hover:opacity-90 active:scale-[0.99] text-text-on-primary text-sm font-semibold py-3.5 px-6 rounded-xl transition-all duration-150 cursor-pointer shadow-xs text-center flex items-center justify-center gap-2"
+        className="flex-1 bg-primary hover:bg-primary/90 active:scale-[0.99] text-text-on-primary text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] py-4 px-6 rounded-2xl transition-all duration-150 cursor-pointer text-center flex items-center justify-center gap-2"
       >
         <FeatherIcon
           icon="shopping-bag"

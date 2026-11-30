@@ -50,7 +50,7 @@ export default function HeaderMobileDrawer({ open, onClose }: HeaderMobileDrawer
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >
-        <div className="w-full max-w-7xl m-auto sm-lap:max-w-full shrink-0">
+        <div className="w-full max-w-360 m-auto sm-lap:max-w-full shrink-0">
           <div className="bg-bg-card rounded-xl">
             <div className="relative flex items-center justify-between h-14 px-5">
               <HeaderLogo onClick={onClose} />

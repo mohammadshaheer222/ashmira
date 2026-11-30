@@ -30,9 +30,9 @@ export default function ProductInfo({
 
   return (
     <div className={cn("flex flex-col gap-3 w-full", className)}>
-      {/* ── Brand & Rating Row ── */}
+      {/* Brand & Rating Row */}
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-text-muted">
+        <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-primary/70">
           {brand}
         </span>
         <div className="flex items-center gap-1.5">
@@ -49,21 +49,21 @@ export default function ProductInfo({
               />
             ))}
           </div>
-          <span className="text-xs font-semibold text-heading">{rating.toFixed(1)}</span>
+          <span className="text-xs font-bold text-primary">{rating.toFixed(1)}</span>
           <span className="text-xs text-text-muted">({reviewCount})</span>
         </div>
       </div>
 
-      {/* ── Product Title ── */}
-      <h1 className="text-2xl sm-lap:text-xl font-bold text-heading leading-tight tracking-tight">
+      {/* Product Title */}
+      <h1 className="font-[family-name:var(--font-anton)] text-3xl sm:text-4xl uppercase tracking-wide text-primary leading-none">
         {name}
       </h1>
 
-      {/* ── Price & Subtitle ── */}
-      <div className="flex items-baseline justify-between border-b border-white-light pb-4">
-        <span className="text-2xl font-bold text-heading">{price}</span>
+      {/* Price & Subtitle */}
+      <div className="flex items-baseline justify-between pb-2">
+        <span className="text-2xl font-extrabold text-primary">{price}</span>
         {subtitle && (
-          <span className="text-xs text-text-muted font-normal">{subtitle}</span>
+          <span className="text-xs text-text-muted font-medium">{subtitle}</span>
         )}
       </div>
     </div>

@@ -8,24 +8,23 @@ interface ReviewCardProps {
 }
 
 function TextCard({ review, className }: ReviewCardProps) {
-  const bg = "#ffffff";
-
   return (
     <div
-      className={cn("rounded-2xl p-5 flex flex-col gap-2 shadow-card", className)}
-      style={{ backgroundColor: bg }}
+      className={cn(
+        "rounded-2xl p-5 flex flex-col gap-2 bg-bg-card",
+        className
+      )}
     >
       <span
-        className="text-5xl font-serif leading-none select-none"
-        style={{ color: "rgba(0,0,0,0.10)" }}
+        className="text-5xl font-serif leading-none select-none text-primary/20"
         aria-hidden="true"
       >
         &ldquo;
       </span>
       <p className="text-xs text-heading leading-relaxed -mt-2">{review.quote}</p>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5 pt-1">
         {review.avatarUrl ? (
-          <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 ring-2 ring-white">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 ring-2 ring-primary/15">
             <Image
               fill
               sizes="36px"
@@ -35,17 +34,14 @@ function TextCard({ review, className }: ReviewCardProps) {
             />
           </div>
         ) : (
-          <div
-            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold text-heading uppercase ring-2 ring-white"
-            style={{ backgroundColor: "rgba(0,0,0,0.08)" }}
-          >
+          <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold text-primary bg-primary/10 uppercase ring-2 ring-primary/15">
             {review.avatar}
           </div>
         )}
         <div>
-          <p className="text-xs font-semibold text-heading leading-none">{review.name}</p>
+          <p className="text-xs font-semibold text-primary leading-none">{review.name}</p>
           {review.role && (
-            <p className="text-[10px] text-text-muted mt-0.5 leading-none">
+            <p className="text-[10px] text-text-muted mt-1 leading-none">
               {review.role} · {review.company}
             </p>
           )}
@@ -59,7 +55,7 @@ function FeaturedCard({ review, className }: ReviewCardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl overflow-hidden flex flex-col shadow-card",
+        "rounded-2xl overflow-hidden flex flex-col",
         className
       )}
     >
@@ -72,9 +68,9 @@ function FeaturedCard({ review, className }: ReviewCardProps) {
             sizes="(max-width: 767px) 100vw, 300px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#02543F]/85 via-[#02543F]/20 to-transparent" />
           {review.featuredTag && (
-            <span className="absolute top-3 left-3 text-[10px] font-semibold bg-white/90 text-heading px-2.5 py-1 rounded-full">
+            <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-bg-card/95 text-primary px-2.5 py-1 rounded-full">
               {review.featuredTag}
             </span>
           )}

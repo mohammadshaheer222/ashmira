@@ -1,68 +1,60 @@
 "use client";
 
-import React, { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
+
 import Section from "@/components/ui/section";
-import ProductCard from "@/components/ui/product-card";
 import type { RelatedProductItem } from "@/types/product";
 import type { Product } from "@/lib/constants/products-data";
-import { cn } from "@/lib/utils";
-import SectionHeader from "../ui/section-header";
 
 interface RelatedProductsProps {
   products: (RelatedProductItem | Product)[];
-  className?: string;
 }
 
-export default function RelatedProducts({ products, className }: RelatedProductsProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const handlePrev = () => {
-    containerRef.current?.scrollBy({ left: -280, behavior: "smooth" });
-  };
-
-  const handleNext = () => {
-    containerRef.current?.scrollBy({ left: 280, behavior: "smooth" });
-  };
-
+export default function RelatedProducts({ products }: RelatedProductsProps) {
   return (
-    <Section
-      id="related-products"
-      label="You might also like"
-    >
-      <SectionHeader
-        align="center"
-        eyebrow="Related Products"
-        heading="You might also like"
-      />
-      <div
-        ref={containerRef}
-        className="grid grid-cols-4 sm-lap:grid-cols-2 gap-6 sm-lap:gap-4 mob-land:gap-3"
-      >
-        {products.map((item) => {
-          const productData: Product = {
-            id: item.id,
-            name: item.name,
-            tagline:
-              "tagline" in item && typeof item.tagline === "string"
-                ? item.tagline
-                : "Pure & Cold-Pressed",
-            description:
-              "description" in item && typeof item.description === "string"
-                ? item.description
-                : "Deeply nourishing botanical formula for radiant skin and daily wellness.",
-            image: item.image,
-            price: item.price,
-            rating: item.rating,
-            reviewCount:
-              "reviewCount" in item && typeof item.reviewCount === "number"
-                ? item.reviewCount
-                : 128,
-            badge: item.badge,
-          };
+    <Section id="related-products" label="You might also like">
+      <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-3">
+        <h2 className="font-[family-name:var(--font-anton)] text-4xl sm:text-5xl mob-land:text-3xl uppercase tracking-wide text-primary leading-none">
+          You Might Also Like
+        </h2>
+      </div>
 
-          return <ProductCard key={item.id} product={productData} />;
-        })}
+      <div className="grid grid-cols-4 ipad-land:grid-cols-2 mob-land:grid-cols-1 gap-5 mob-land:gap-3">
+        {products.map((item, index) => (
+          <motion.div
+            key={item.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.45,
+              delay: index * 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={{ y: -4 }}
+          >
+            <Link
+              href={`/product/${item.id}`}
+              aria-label={`View ${item.name}`}
+              className="group relative rounded-2xl bg-bg-card p-6 min-h-[270px] sm:min-h-[300px] flex items-center justify-center overflow-hidden"
+            >
+              <div className="relative w-32 sm:w-36 h-[190px] sm:h-[210px] transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  sizes="(max-width: 767px) 160px, 180px"
+                  className="object-contain"
+                />
+              </div>
+              <span className="absolute bottom-4 inset-x-4 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-primary/75 group-hover:text-primary transition-colors">
+                {item.name} · {item.price}
+              </span>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </Section>
   );

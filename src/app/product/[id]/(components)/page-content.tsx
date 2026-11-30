@@ -19,20 +19,20 @@ interface PageContentProps {
 
 export default function PageContent({ product }: PageContentProps) {
   return (
-    <div className="w-full min-h-screen bg-bg">
+    <div className="w-full min-h-screen bg-[#F3F6F4] pt-20 mob-land:pt-16">
       <div className="mob-only flex-col w-full">
         <MobileProductView product={product} />
       </div>
-      <div className="desk-only flex-col w-full max-w-7xl m-auto px-6 py-12 gap-20 md-lap:gap-12 sm-lap:max-w-full sm-lap:px-4">
+      <div className="desk-only flex-col w-full max-w-360 m-auto px-3 py-10 gap-16 md-lap:gap-12 sm-lap:max-w-full">
         <Section id="product-overview" label="Product Overview">
-          <div className="grid grid-cols-12 gap-20 md-lap:gap-10 sm-lap:gap-8 ipad-land:grid-cols-1 items-start">
+          <div className="grid grid-cols-12 gap-6 lg:gap-8 ipad-land:grid-cols-1 items-start">
             <div className="col-span-6 ipad-land:col-span-12">
               <ProductGallery
                 images={product.images}
                 productName={product.name}
               />
             </div>
-            <div className="col-span-6 ipad-land:col-span-12 flex flex-col gap-6">
+            <div className="col-span-6 ipad-land:col-span-12 rounded-2xl bg-bg-card p-6 sm:p-8 flex flex-col gap-6">
               <ProductInfo
                 brand={product.brand}
                 name={product.name}

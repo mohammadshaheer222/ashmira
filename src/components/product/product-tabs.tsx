@@ -25,9 +25,7 @@ const TAB_CONFIG: { key: TabKey; label: string }[] = [
 ];
 
 export default function ProductTabs({ tabs, className }: ProductTabsProps) {
-  // Desktop active tab
   const [activeTab, setActiveTab] = useState<TabKey>("howToUse");
-  // Mobile accordion active item
   const [openAccordionKey, setOpenAccordionKey] = useState<TabKey | null>("howToUse");
 
   const toggleAccordion = (key: TabKey) => {
@@ -35,9 +33,9 @@ export default function ProductTabs({ tabs, className }: ProductTabsProps) {
   };
 
   return (
-    <div className={cn("flex flex-col gap-4 w-full pt-4", className)}>
+    <div className={cn("flex flex-col gap-4 w-full pt-2", className)}>
       <div className="desk-only flex-col gap-4 w-full">
-        <div className="flex items-center justify-between border-b border-white-light text-xs">
+        <div className="flex items-center gap-2 flex-wrap">
           {TAB_CONFIG.map(({ key, label }) => {
             const isActive = activeTab === key;
             return (
@@ -46,58 +44,49 @@ export default function ProductTabs({ tabs, className }: ProductTabsProps) {
                 type="button"
                 onClick={() => setActiveTab(key)}
                 className={cn(
-                  "pb-2.5 font-medium transition-all relative cursor-pointer select-none",
+                  "px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-[0.1em] transition-all cursor-pointer select-none",
                   isActive
-                    ? "text-primary font-semibold"
-                    : "text-text-muted hover:text-heading"
+                    ? "bg-bg-herbal text-primary"
+                    : "bg-[#F3F6F4] text-text-muted hover:text-primary"
                 )}
               >
                 {label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary rounded-full" />
-                )}
               </Button>
             );
           })}
         </div>
-        <div className="text-[11px] leading-relaxed text-text-muted whitespace-pre-line min-h-[140px] pt-1">
+        <div className="rounded-2xl bg-[#F3F6F4] p-5 text-xs leading-relaxed text-text-muted whitespace-pre-line min-h-[140px]">
           {tabs[activeTab]}
         </div>
       </div>
+
       <div className="mob-only flex-col gap-3 w-full">
         {TAB_CONFIG.map(({ key, label }) => {
           const isOpen = openAccordionKey === key;
           return (
             <div
               key={key}
-              className={cn(
-                "rounded-2xl transition-all duration-300 overflow-hidden",
-                isOpen
-                  ? "bg-bg-card shadow-card"
-                  : "bg-bg-card/60 hover:bg-bg-card"
-              )}
+              className="rounded-2xl transition-all duration-300 overflow-hidden bg-bg-card"
             >
               <Button
                 type="button"
                 onClick={() => toggleAccordion(key)}
                 aria-expanded={isOpen}
-                className="w-full text-left pt-5 px-5 pb-2 flex items-start justify-between gap-4 cursor-pointer select-none"
+                className="w-full text-left pt-5 px-5 pb-3 flex items-center justify-between gap-4 cursor-pointer select-none"
               >
-                <div className="flex flex-col gap-1.5 pr-2">
-                  <h3
-                    className={cn(
-                      "text-sm font-medium leading-snug transition-colors duration-200",
-                      isOpen ? "text-primary" : "text-heading"
-                    )}
-                  >
-                    {label}
-                  </h3>
-                </div>
+                <h3
+                  className={cn(
+                    "text-sm font-semibold leading-snug transition-colors duration-200",
+                    isOpen ? "text-primary" : "text-heading"
+                  )}
+                >
+                  {label}
+                </h3>
 
                 <div
                   className={cn(
                     "w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300",
-                    isOpen ? "rotate-180 text-primary" : "text-heading"
+                    isOpen ? "bg-primary text-text-on-primary rotate-180" : "bg-primary/10 text-primary"
                   )}
                 >
                   <FeatherIcon
@@ -105,7 +94,7 @@ export default function ProductTabs({ tabs, className }: ProductTabsProps) {
                     iconHeight={16}
                     iconStrokeWidth={2}
                     icon="chevron-down"
-                    iconStrokeColor={isOpen ? "var(--theme-primary, #dc2626)" : "var(--theme-heading, #000000)"}
+                    iconStrokeColor="currentColor"
                   />
                 </div>
               </Button>

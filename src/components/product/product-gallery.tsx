@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Button from "@/components/ui/button";
 
@@ -22,16 +23,26 @@ export default function ProductGallery({
 
   return (
     <div className={cn("flex flex-col gap-4 w-full", className)}>
-      <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-white-muted/60 flex items-center justify-center shadow-card">
-        <Image
-          key={activeImage}
-          src={activeImage}
-          alt={`${productName} - View ${selectedIndex + 1}`}
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 560px"
-          className="object-fit transition-all duration-300 hover:scale-105"
-        />
+      <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-bg-card flex items-center justify-center p-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeImage}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25 }}
+            className="relative w-full h-full"
+          >
+            <Image
+              src={activeImage}
+              alt={`${productName} - View ${selectedIndex + 1}`}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 560px"
+              className="object-contain transition-transform duration-500 hover:scale-105"
+            />
+          </motion.div>
+        </AnimatePresence>
       </div>
       <div className="grid grid-cols-5 gap-3 w-full">
         {images.map((img, idx) => {
@@ -43,10 +54,10 @@ export default function ProductGallery({
               onClick={() => setSelectedIndex(idx)}
               aria-label={`View photo ${idx + 1}`}
               className={cn(
-                "relative aspect-square rounded-xl overflow-hidden bg-white-muted/60 cursor-pointer transition-all duration-200",
+                "relative aspect-square rounded-2xl overflow-hidden cursor-pointer transition-all duration-200",
                 isSelected
-                  ? "border-2 border-primary shadow-xs ring-2 ring-primary/20 scale-[1.02]"
-                  : ""
+                  ? "bg-bg-herbal scale-[1.02]"
+                  : "bg-bg-card opacity-70 hover:opacity-100"
               )}
             >
               <Image

@@ -1,7 +1,7 @@
 import React from "react";
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Geist, Geist_Mono } from "next/font/google";
 
 import "./style/globals.css";
 import { Header } from "@/components/layout/header";
@@ -17,6 +17,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Ashmira",
   description: "Ashmira",
@@ -29,10 +35,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full bg-white-soft antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} h-full bg-white-soft antialiased`}
       style={themeVars}
     >
-      <body className="min-h-full flex flex-col m-5 mob-land:m-0">
+      <body className="min-h-full flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
       </body>
